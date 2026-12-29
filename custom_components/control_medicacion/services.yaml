@@ -1,0 +1,132 @@
+registrar_toma:
+  name: Registrar toma
+  description: Registra una toma programada y descuenta la dosis del stock.
+  fields:
+    config_entry_id:
+      name: ID de configuración
+      description: ID del medicamento, visible en los atributos del sensor de stock.
+      required: true
+      selector:
+        text:
+    hora:
+      name: Hora programada
+      description: Hora de la toma en formato HH:MM.
+      required: true
+      example: "08:00"
+      selector:
+        text:
+    fecha:
+      name: Fecha programada
+      description: Fecha local YYYY-MM-DD, hoy por defecto; se permite ayer.
+      selector:
+        text:
+
+registrar_compra:
+  name: Registrar compra
+  description: Suma al stock el contenido de los envases comprados.
+  fields:
+    config_entry_id:
+      name: ID de configuración
+      required: true
+      selector:
+        text:
+    envases:
+      name: Envases comprados
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 10000
+          mode: box
+
+ajustar_stock:
+  name: Ajustar stock
+  description: Corrige el stock disponible en unidades del medicamento.
+  fields:
+    config_entry_id:
+      name: ID de configuración
+      required: true
+      selector:
+        text:
+    cantidad:
+      name: Cantidad disponible
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          step: any
+          mode: box
+
+registrar_medicion:
+  name: Registrar medición
+  description: Guarda un valor de una configuración de medición. Solo administradores.
+  fields:
+    config_entry_id:
+      name: ID de configuración de medición
+      required: true
+      selector:
+        text:
+    valor:
+      name: Valor
+      required: true
+      selector:
+        text:
+    fecha_hora:
+      name: Fecha y hora ISO 8601 con zona horaria
+      description: Por defecto se registra el instante actual.
+      example: "2026-12-29T13:00:00+01:00"
+      selector:
+        text:
+
+consultar_mediciones:
+  name: Consultar mediciones
+  description: Devuelve un historial paginado por persona. Solo administradores.
+  fields:
+    person_id:
+      name: ID del perfil de persona
+      required: true
+      selector:
+        text:
+    config_entry_id:
+      name: ID de configuración de medición (opcional)
+      selector:
+        text:
+    desde:
+      name: Desde (ISO 8601 con zona horaria)
+      selector:
+        text:
+    hasta:
+      name: Hasta (ISO 8601 con zona horaria)
+      selector:
+        text:
+    limite:
+      name: Número de registros
+      default: 100
+      selector:
+        number:
+          min: 1
+          max: 500
+          mode: box
+    offset:
+      name: Registros a saltar
+      default: 0
+      selector:
+        number:
+          min: 0
+          mode: box
+
+eliminar_mediciones:
+  name: Eliminar mediciones de una persona
+  description: Borra definitivamente todo el historial de la persona. Solo administradores.
+  fields:
+    person_id:
+      name: ID del perfil de persona
+      required: true
+      selector:
+        text:
+    confirmar:
+      name: Confirmar eliminación permanente
+      required: true
+      selector:
+        boolean:

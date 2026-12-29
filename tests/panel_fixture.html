@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8">
+  <title>Prueba del panel de mediciones</title>
+  <script type="module">
+    import "../custom_components/control_medicacion/frontend/panel.js";
+    const items = [
+      { id: 1, config_entry_id: "temp_a", person_id: "a", metric: "temperatura", value: 37,
+        unit: "°C", interval_minutes: 0, measured_at: "2026-12-29T08:00:00Z", source: "manual" },
+      { id: 2, config_entry_id: "temp_a", person_id: "a", metric: "temperatura", value: 38,
+        unit: "°C", interval_minutes: 0, measured_at: "2026-12-29T09:00:00Z", source: "sensor.ejemplo" },
+      { id: 3, config_entry_id: "tos_b", person_id: "b", metric: "tos", value: 4,
+        unit: "veces", interval_minutes: 10, measured_at: "2026-12-29T09:00:00Z", source: "manual" },
+    ];
+    const measurements = [
+      { config_entry_id: "temp_a", person_id: "a", name: "Temperatura", metric: "temperatura",
+        unit: "°C", interval_minutes: 0 },
+      { config_entry_id: "tos_b", person_id: "b", name: "Tos", metric: "tos",
+        unit: "veces", interval_minutes: 10 },
+    ];
+    const panel = document.createElement("control-medicacion-panel");
+    panel.hass = {
+      async callWS(message) {
+        if (message.type.endsWith("/catalog")) return { people: { a: "Persona A", b: "Persona B" }, measurements };
+        if (message.type.endsWith("/history")) {
+          if (message.start && message.end && Date.parse(message.start) > Date.parse(message.end)) {
+            throw new Error("La fecha inicial no puede ser posterior a la final");
+          }
+          const filtered = items.filter((item) => item.person_id === message.person_id
+            && (!message.config_entry_id || item.config_entry_id === message.config_entry_id)
+            && (!message.start || Date.parse(item.measured_at) >= Date.parse(message.start))
+            && (!message.end || Date.parse(item.measured_at) <= Date.parse(message.end)));
+          return { items: filtered.slice(message.offset, message.offset + message.limit), total: filtered.length, has_more: false };
+        }
+        if (message.type.endsWith("/record")) {
+          const definition = measurements.find((item) => item.config_entry_id === message.config_entry_id);
+          items.push({ ...definition, id: items.length + 1, value: Number(message.value),
+            measured_at: message.measured_at || new Date().toISOString(), source: "manual" });
+          return { id: items.length };
+        }
+        throw new Error("Comando desconocido");
+      },
+    };
+    document.body.append(panel);
+  </script>
+  <body></body>
+</html>

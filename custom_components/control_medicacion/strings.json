@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Medicación y mediciones",
+        "menu_options": {
+          "person": "Crear perfil de persona",
+          "medication": "Añadir medicamento a una persona",
+          "measurement": "Añadir medición y recordatorios"
+        }
+      },
+      "person": {
+        "title": "Perfil de persona",
+        "description": "No necesita una cuenta de Home Assistant.",
+        "data": {"name": "Nombre de la persona"}
+      },
+      "measurement": {
+        "title": "Configurar medición",
+        "description": "Tipos: temperatura (°C), saturacion (%), frecuencia_cardiaca (lpm), tos (veces) o un identificador personalizado. La tos requiere intervalo positivo. No se interpretan resultados.",
+        "data": {
+          "person_id": "Persona",
+          "name": "Nombre de la medición",
+          "metric": "Tipo de medición",
+          "unit": "Unidad",
+          "interval_minutes": "Intervalo del recuento en minutos (0 si no procede)",
+          "times": "Horas de recordatorio HH:MM, separadas por comas (opcional)",
+          "reminder_services": "Servicios notify para recordar medir (opcional)",
+          "source_entity": "Sensor de captura automática (opcional)"
+        }
+      },
+      "medication": {
+        "title": "Añadir medicamento",
+        "description": "Introduce la pauta indicada por un profesional. Cada configuración corresponde a un medicamento.",
+        "data": {
+          "person_id": "Persona destinataria",
+          "stock_mode": "Stock independent (individual) o shared (compartido)",
+          "stock_group": "Identificador del stock compartido (letras minúsculas, números y _)",
+          "name": "Medicamento",
+          "unit": "Unidad (ml, comprimidos, dosis...)",
+          "dose": "Cantidad por toma",
+          "package_size": "Contenido de un envase",
+          "minimum": "Stock mínimo",
+          "times": "Horas de toma, separadas por comas (HH:MM)",
+          "initial_stock": "Stock inicial",
+          "reminder_services": "Servicios notify para recordatorios y compras, separados por comas",
+          "taken_services": "Servicios notify para avisar de tomas realizadas, separados por comas"
+        }
+      }
+    },
+    "abort": {"no_people": "Crea primero un perfil de persona."},
+    "error": {
+      "invalid_person": "Selecciona un perfil de persona existente.",
+      "invalid_stock_group": "El stock compartido necesita un identificador de hasta 64 caracteres: letras minúsculas, números y _.",
+      "invalid_metric": "Comprueba tipo, unidad e intervalo: temperatura/°C, saturacion/%, frecuencia_cardiaca/lpm, tos/veces con intervalo positivo.",
+      "invalid_fields": "El nombre y la unidad son obligatorios.",
+      "invalid_quantity": "Las cantidades deben ser finitas; dosis y contenido deben ser mayores que cero.",
+      "invalid_times": "Usa horas diferentes en formato HH:MM, separadas por comas.",
+      "invalid_services": "Usa servicios como notify.mobile_app_telefono, separados por comas."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Editar perfil, medicamento o medición",
+        "description": "El stock no se reinicia. No se puede cambiar la persona de un tratamiento ni la identidad de una medición. Para cambiar el modo o grupo de stock, crea un tratamiento nuevo.",
+        "data": {
+          "name": "Nombre",
+          "person_id": "Persona",
+          "stock_mode": "Stock independent (individual) o shared (compartido)",
+          "stock_group": "Identificador del stock compartido",
+          "metric": "Tipo de medición",
+          "interval_minutes": "Intervalo del recuento en minutos",
+          "source_entity": "Sensor de captura automática (opcional)",
+          "unit": "Unidad (ml, comprimidos, dosis...)",
+          "dose": "Cantidad por toma",
+          "package_size": "Contenido de un envase",
+          "minimum": "Stock mínimo",
+          "times": "Horas de toma, separadas por comas (HH:MM)",
+          "reminder_services": "Servicios notify para recordatorios y compras, separados por comas",
+          "taken_services": "Servicios notify para avisar de tomas realizadas, separados por comas"
+        }
+      }
+    },
+    "error": {
+      "invalid_person": "Selecciona un perfil de persona existente.",
+      "invalid_stock_group": "Usa un identificador de stock compartido válido.",
+      "invalid_metric": "Comprueba tipo, unidad e intervalo de medición.",
+      "measurement_identity": "Crea una medición nueva para cambiar persona, tipo, unidad o intervalo; el historial existente conserva su identidad.",
+      "stock_identity": "Crea un tratamiento nuevo para cambiar modo o grupo de stock. No se fusionan existencias automáticamente.",
+      "treatment_identity": "Crea un tratamiento nuevo para cambiar de persona sin trasladar sus tomas.",
+      "invalid_fields": "El nombre y la unidad son obligatorios.",
+      "invalid_quantity": "Las cantidades deben ser finitas; dosis y contenido deben ser mayores que cero.",
+      "invalid_times": "Usa horas diferentes en formato HH:MM, separadas por comas.",
+      "invalid_services": "Usa servicios como notify.mobile_app_telefono, separados por comas."
+    }
+  }
+}
